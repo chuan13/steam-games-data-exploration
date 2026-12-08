@@ -1,0 +1,19 @@
+# 資料集與衍生資料庫（由腳本下載與產生）
+data/
+
+# 儀表板聚合資料（由 scripts/export_dashboard_data.py 產生）
+docs/dashboard_data.json
+
+# 本地工作與暫存目錄
+reports/
+temp/
+
+# 本地專用 AI 規則
+.agents/rules/local.md
+
+# Python / OS 暫存
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Games Dataset 互動式探索儀表板</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Steam Games Dataset 互動式探索儀表板</h1>
+        <p class="subtitle">
+          資料來源：<a id="source-link" href="https://www.kaggle.com/datasets/fronkongames/steam-games-dataset" target="_blank" rel="noopener noreferrer">Kaggle Steam Games Dataset</a>
+          · <span id="dataset-meta">載入中...</span>
+        </p>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">收錄遊戲總數</div>
+        <div class="kpi-value" id="kpi-total">-</div>
+        <div class="kpi-sub" id="kpi-with-reviews">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-ge-label">具代表性評論遊戲</div>
+        <div class="kpi-value" id="kpi-ge30">-</div>
+        <div class="kpi-sub">排除極端低樣本雜訊後</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-ratio-label">玩家好評率中位數</div>
+        <div class="kpi-value" id="kpi-ratio">-</div>
+        <div class="kpi-sub">Q1～Q3 集中區間見下方盒狀圖</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-playtime-label">持續遊玩時間中位數</div>
+        <div class="kpi-value" id="kpi-playtime">-</div>
+        <div class="kpi-sub" id="kpi-playtime-sub">-</div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">發行年份趨勢（直方圖）</h2>
+      <p class="section-desc">觀察 Steam 平台歷年上架遊戲數量變化，可透過右上方「年份起始」下拉選單調整觀察區間。</p>
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">release_year</span>
+          <div class="control-group">
+            <label for="year-start">年份起始</label>
+            <select id="year-start"></select>
+          </div>
+        </div>
+        <div id="chart-year" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">Steam 遊戲評論數對數級距分布</h2>
+      <p class="section-desc" id="review-dist-desc">依評論數對數級距（0、1–9、10–99、100–999、1,000+ 則）統計全體遊戲分布，檢視零評論與低樣本長尾比例。</p>
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">total_reviews</span>
+          <span class="badge" id="review-total-badge">n = -</span>
+        </div>
+        <div id="chart-reviews" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">玩家好評率分布：Steam 評論分級與門檻對比</h2>
+      <p class="section-desc">依 Steam 官方評論分級（1–9、10–49、50–499、500+ 則）觀察四分位數收斂趨勢，或切換直方圖對比過濾門檻前後差異。</p>
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">positive_ratio</span>
+          <div class="btn-group" id="ratio-mode">
+            <button class="btn active" data-mode="box">四分位盒狀圖</button>
+            <button class="btn" data-mode="hist">區間直方圖</button>
+          </div>
+        </div>
+        <div id="chart-ratio" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">好評率 vs. 持續遊玩時間中位數（散佈圖）</h2>
+      <p class="section-desc">篩選具代表性評論數且有遊玩時間紀錄之遊戲（X 軸採對數尺度，滑鼠懸停可檢視個別遊戲名稱與數據）。</p>
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">median_playtime_forever vs. positive_ratio</span>
+          <span class="badge" id="rho-badge">Spearman ρ = -</span>
+        </div>
+        <div id="chart-scatter" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">不同 Genre 之數量、好評率與持續遊玩時間比較</h2>
+      <p class="section-desc">統計具代表性評論數之各類型遊戲表現，可切換「遊戲數量」、「好評率」或「遊玩時間」觀察類型差異。</p>
+      <div class="card">
+        <div class="card-header">
+          <div class="btn-group" id="genre-metric">
+            <button class="btn active" data-metric="count">遊戲數量排行</button>
+            <button class="btn" data-metric="ratio">好評率盒狀圖</button>
+            <button class="btn" data-metric="playtime">遊玩時間中位數盒狀圖</button>
+          </div>
+          <select id="genre-limit">
+            <option value="10">Top 10</option>
+            <option value="15" selected>Top 15</option>
+            <option value="99">全部 Genre</option>
+          </select>
+        </div>
+        <div id="chart-genre" class="chart-tall"></div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">估計擁有數區間 vs. 總評論數與好評率中位數</h2>
+      <p class="section-desc">觀察 SteamSpy 估計擁有數區間與累積總評論數（對數尺度）及好評率中位數的關聯趨勢。</p>
+      <div class="card">
+        <div class="card-header">
+          <span class="badge">estimated_owners vs. total_reviews</span>
+          <span class="badge" id="owners-rho-badge">Spearman ρ = -</span>
+        </div>
+        <div id="chart-owners" class="chart-tall"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Steam Games Dataset 互動視覺化</span>
+      <span>Built with Python + SQLite + ECharts</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

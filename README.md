@@ -10,11 +10,11 @@
 | 目錄／檔案 | Git 追蹤 | 說明 |
 | --- | :---: | --- |
 | `data/` | ❌（`.gitignore`） | 存放下載之原始資料（`games.json`、`games.csv`）與前處理產出之 SQLite 資料庫（`games.db`） |
-| `docs/` | 部分追蹤 | GitHub Pages 靜態網頁根目錄；`index.html`、`app.js`、`styles.css` 進版控，`docs/dashboard_data.json` 由腳本產生並列入 `.gitignore` |
+| `docs/` | ✅ | GitHub Pages 靜態網頁根目錄（含 `index.html`、`app.js`、`styles.css` 與由腳本產出的 `dashboard_data.json`） |
 | `scripts/` | ✅ | 存放所有資料下載、前處理、統計檢驗與匯出用 Python 腳本，詳見 [scripts/README.md](scripts/README.md) |
 | `temp/` | ❌（`.gitignore`） | 存放開發與撰寫過程中的草稿與暫存檔案 |
 | [AGENTS.md](AGENTS.md) | ✅ | AI 協作規範與靜態網頁開發原則 |
-| [.gitignore](.gitignore) | ✅ | 排除大型資料集、衍生 JSON 與本地暫存／規則檔案 |
+| [.gitignore](.gitignore) | ✅ | 排除大型資料集與本地暫存／規則檔案 |
 
 ## 快速開始
 

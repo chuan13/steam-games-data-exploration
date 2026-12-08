@@ -6,7 +6,7 @@
 
 1. **執行環境**：
    - 所有 Python 腳本皆須從**專案根目錄**透過 `uv run` 執行（例如 `uv run scripts/export_dashboard_data.py`）。
-   - 嚴禁將 `data/`、`docs/dashboard_data.json` 提交至版本控制（已列於 [.gitignore](.gitignore)）。
+   - 嚴禁將 `data/` 提交至版本控制（已列於 [.gitignore](.gitignore)）。
 
 2. **公開靜態網頁（`docs/`）開發原則**：
    - **公開展示語氣**：`docs/` 預計透過 GitHub Pages 公開分享，頁面內容應維持公開互動式儀表板的展示語氣。
